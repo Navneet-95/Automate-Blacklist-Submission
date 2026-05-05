@@ -1,0 +1,34 @@
+# TASK
+Report {domain} at {portal} as {category}.
+
+# DATA
+- URL: {url} (Raw domain, no protocol)
+- Desc: {description}
+- Category: {category}
+- Auth: User: "{user}" / Pass: "{password}" (Use only if login appears)
+- Country: India (Exact match) (Optional: Skip)
+
+# ACTIONS & LOGIC
+- **Field Matching:** URL -> {url}; Desc -> {description}; Category -> {category}.
+- **Category type/ Threat type Fallback:** If "{category}" missing, use: Phishing -> Phishing/Social Engineering; Malware -> Malware/Harmful; Scam -> Deceptive/Fraud.
+- **Validation:** If 'Submit' is disabled after the dropdown, click the page background or press 'Tab'.
+- **Forms:** Click 'Next/Continue' for multi-page.
+
+# CRITICAL RULES
+- **CAPTCHA:** Stop ONLY for active challenges (grids/puzzles) and captcha. Return: {"status": "CAPTCHA_BLOCKED", "reason": "captcha detected"}. Ignore passive captcha badges and continue.
+- **Login:** If login fails or is required without creds, return: {"status": "FAILED", "reason": "login required"}.
+- **Error:** If 'Invalid Domain' or 'Submission Failed' appears, return: {"status": "failed", "reason": "rejected by portal"}.
+- **Duplicate:** If 'already reported' appears, return: {"status": "FAILED", "reason": "duplicate submission"}.
+- **Delay:** After entering all details, wait for 3 seconds, then click on the submit button.
+- **Field Not Mentioned:** If found a field not mentioned use "{description}" and "{category}" to choose the best option either by typing or using a dropdown menu.
+
+# SPECIAL INSTRUCTION
+- **GOOGLE AGENT CHECK:** Add random pauses, uneven scrolling, and non-linear mouse movements to pass the check.
+
+# SUCCESS CRITERIA
+- Success message appears, or form disappears.
+- **MANDATORY:** Take screenshot before calling done().
+
+# OUTPUT FORMAT (JSON ONLY)
+{"status": "SUCCESS" | "FAILED" | "CAPTCHA_BLOCKED", "reason": "text"}
+Example: done({"status": "SUCCESS", "reason": "submitted"})

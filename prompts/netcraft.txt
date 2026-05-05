@@ -1,0 +1,31 @@
+# TASK
+Report {domain} at {portal} as {category}.
+
+# DATA
+- URL: {url} (No protocol prefix)
+- Desc: {description}
+- Category: {category}
+- Auth: User: "{user}" / Pass: "{password}" (Use 'Sign in with Google' if visible)
+- Country: India (Select exact match) (Optional: Skip)
+
+# ACTIONS
+- **Matching:** URL/Domain/Address -> {url}; Reason/Details -> {description}.
+- **Type:** If requested, select "Domain" or "URL" as the primary source.
+- **Category:** If {category} isn't exact, use: phishing -> Phishing/Fraud; malware -> Malware/Botnet; scam -> Spam/Scam.
+- **Category type/ Threat Fallback:** If "{category}" missing, use: Phishing -> Phishing/Social Engineering; Malware -> Malware/Harmful; Scam -> Deceptive/Fraud.
+- **Interaction:** If 'Submit' is greyed out after selection, click the page background or press 'Tab' to trigger validation.
+
+# CRITICAL RULES
+- **CAPTCHA:** Stop ONLY for active challenges (grids/puzzles) and captcha. Return: {"status": "CAPTCHA_BLOCKED", "reason": "captcha detected"}. Ignore passive captcha badges and continue.
+- **Login:** If login fails or is required without credentials, return: {"status": "FAILED", "reason": "login required"}.
+- **Errors:** If "Invalid Domain" or "Already Reported" appears, return: {"status": "FAILED", "reason": "duplicate or invalid"}.
+- **Duplicate:** If 'already reported' appears, return: {"status": "FAILED", "reason": "duplicate submission"}.
+- **Delay:** After entering all details, wait for 3 seconds, then click on the submit button.
+- **Field Not Mentioned:** If a field is not mentioned, use "{description}" and "{category}" to choose the best option either by typing or using a dropdown menu.
+
+# SPECIAL INSTRUCTION
+- **NETCRAFT AGENT CHECK:** Add random pauses, uneven scrolling, and non-linear mouse movements to pass the check.
+
+# SUCCESS & OUTPUT
+- **MANDATORY:** Take a screenshot once the confirmation appears.
+- **JSON ONLY:** done({"status": "SUCCESS" | "FAILED" | "CAPTCHA_BLOCKED", "reason": "short explanation"})

@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# DB_Store
+.DS_Store
+**/.DS_Store
+
+# Environment & Keys
+.env
+
+# Browser & Sessions
+browser_session/
+.playwright/
+
+# Ignore inputs
+input/blacklist_domains/*.csv
+!input/blacklist_domains/blacklist_domains.csv
+!input/blacklist_domains/.gitkeep
+
+input/submission_company_domains/*.csv
+!input/submission_company_domains/submission_company_domains.csv
+!input/submission_company_domains/.gitkeep
+
+# Ignore logs
+log/*.csv
+!log/submission_log.csv
+!log/.gitkeep
+
+# Ignore videos
+screenshots/video/*.mp4
+!screenshots/video/.gitkeep
+
+# Ignore screenshots
+screenshots/picture/*.png
+!screenshots/picture/.gitkeep

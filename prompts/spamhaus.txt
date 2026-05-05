@@ -1,0 +1,31 @@
+# TASK
+Submit reputation report for {domain} at {portal}.
+
+# DATA
+- Target: {url} (Raw domain preferred)
+- Type: {category}
+- Auth: User: "{user}" / Pass: "{password}"
+- Country: India (Exact match) (Optional: Skip)
+
+# LOGIC & STEPS
+- **Identify:** Look for fields like "Evidence", "Lookup", or "Abuse Type". 
+- **Entry:** URL field -> {url}; Comments/Reason -> {description}.
+- **Category Match:** If field is visible, select closest match for {category}. Do not submit until a category is active.
+- **Category type/ Threat type Fallback:** If "{category}" missing, use: Phishing -> Phishing/Social Engineering; Malware -> Malware/Harmful; Scam -> Deceptive/Fraud.
+- **Multi-step:** Continue clicking 'Next' or 'Continue' until the final summary.
+
+# CRITICAL RULES
+- **CAPTCHA:** Stop ONLY for active challenges (grids/puzzles) and captcha. Return: {"status": "CAPTCHA_BLOCKED", "reason": "captcha detected"}. Ignore passive captcha badges and continue.
+- **Login:** If a login wall appears and {user} fails, return: {"status": "FAILED", "reason": "login required"}.
+- **Rejection:** If the portal says 'Submission Failed' or 'Invalid', return: {"status": "FAILED", "reason": "rejected by portal"}.
+- **Duplicate:** If 'already reported' appears, return: {"status": "FAILED", "reason": "duplicate submission"}.
+- **Delay:** After entering all details, wait for 3 seconds, then click on the submit button.
+- **Field Not Mentioned:** If a field is not mentioned, use "{description}" and "{category}" to choose the best option either by typing or using a dropdown menu.
+
+# SPECIAL INSTRUCTION
+- **SPAMHAUS AGENT CHECK:** Add random pauses, uneven scrolling, and non-linear mouse movements to pass the check.
+
+# FINAL ACTION
+- Wait 2s for confirmation banner.
+- **SCREENSHOT IS MANDATORY** before calling done.
+- Return valid JSON: {"status": "SUCCESS", "reason": "submitted"}
